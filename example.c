@@ -15,22 +15,19 @@
   */
 /* Includes ------------------------------------------------------------------*/
 #include "example.h"
-#include "teseo_vic3da.h"
 #include "stdio.h"
 #include "gnss_data.h"
-#include "teseo_vic3da_conf.h"
 
 
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/
 /* Private variables */
-teseo_vic3da_object_t *pTeseovic3da0; /* pointer referencing the TESEO LIV3F object instance */
-teseo_vic3da_io_t *io_ctx;
+app_gnss_object_t *pGnss0; /* Pointer referencing the TESEO GNSS object instance. */
 static GNSSParser_Data_t gnss_parser_data;
 
 /** ########## Step 1 ##########
-  * The init of TESEO LIV3F is triggered by the applicative code
+  * GNSS receiver initialization is triggered by the application
   */
 
 app_status_t app_init(void)
@@ -38,16 +35,16 @@ app_status_t app_init(void)
   app_status_t return_status = EXEC_STATUS_ERROR;
 
   PRINT_DBG("Booting...\r\n");
-  pTeseovic3da0 = MX_TESEO_VIC3DA_getobject();
-  /* Initialize teseo_vic3da */
-  if (teseo_vic3da_drv_init(pTeseovic3da0, MX_TESEO_VIC3DA) != EXEC_STATUS_UNKNOWN)
+  pGnss0 = APP_GNSS_GET_OBJECT();
+  /* Initialize the GNSS receiver */
+  if (APP_GNSS_INIT(pGnss0, APP_GNSS_INSTANCE_ID) != EXEC_STATUS_UNKNOWN)
   {
     PRINTF("[ERROR] teseo_vic3da initialization error\r\n");
     goto _app_init_exit;
   }
   PRINTF("[INFO] teseo_vic3da initialization completed\r\n");
 
-  if (teseo_drv_register_callbacks(pTeseovic3da0) != EXEC_STATUS_UNKNOWN)
+  if (APP_GNSS_REGISTER_CALLBACKS(pGnss0) != EXEC_STATUS_UNKNOWN)
   {
     PRINTF("[ERROR] teseo_vic3da callback error\r\n");
     goto _app_init_exit;
@@ -74,15 +71,15 @@ app_status_t app_process(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
   GNSSParser_Status_t status, check;
-  const teseo_vic3da_msg_t *gnss_msg;
+  const app_gnss_message_t *gnss_msg;
 #if (CONFIG_USE_FEATURE == 1)
   static uint8_t config_done = 0;
 #endif /* CONFIG_USE_FEATURE */
 
   for (;;)
   {
-#if (TESEO_VIC3DA_I2C_BUS == 1)
-    teseo_vic3da_drv_i2c_background_process();
+#if (APP_GNSS_I2C_BUS == 1)
+    APP_GNSS_I2C_BACKGROUND_PROCESS();
     HAL_Delay(100);
 #if (USE_FREE_RTOS_NATIVE_API)
     vTaskDelay(portTICK_PERIOD_MS * 5U);
@@ -91,7 +88,7 @@ app_status_t app_process(void)
     tx_thread_sleep(((TX_TIMER_TICKS_PER_SECOND / 100)));
 #endif /* USE_AZRTOS_NATIVE_API */
 #endif /* USE_FREE_RTOS_NATIVE_API */
-#endif /* teseo_vic3da_I2C_BUS */
+#endif /* APP_GNSS_I2C_BUS */
 
 #if (CONFIG_USE_FEATURE == 1)
     /* Use config_done to control configuration */
@@ -117,7 +114,7 @@ app_status_t app_process(void)
     }
 #endif /* CONFIG_USE_FEATURE */
 
-    gnss_msg = (teseo_vic3da_msg_t *)teseo_vic3da_drv_get_message(pTeseovic3da0);
+    gnss_msg = (app_gnss_message_t *)APP_GNSS_GET_MESSAGE(pGnss0);
 
     if (gnss_msg == NULL)
     {
@@ -153,7 +150,7 @@ app_status_t app_process(void)
       }
     }
 
-    if (teseo_vic3da_drv_release_message(pTeseovic3da0, (teseo_vic3da_msg_t *)gnss_msg) != EXEC_STATUS_UNKNOWN)
+    if (APP_GNSS_RELEASE_MESSAGE(pGnss0, (app_gnss_message_t *)gnss_msg) != EXEC_STATUS_UNKNOWN)
     {
       break;
     }
@@ -220,7 +217,7 @@ uint8_t GNSS_PUTC(char p_char)
 }
 void GNSSResetModule(void)
 {
-  teseo_drv_reset_module(pTeseovic3da0);
+  APP_GNSS_RESET(pGnss0);
 }
 
 /** ########## Step 3 ##########
@@ -228,7 +225,7 @@ void GNSSResetModule(void)
   */
 app_status_t app_deinit(void)
 {
-  teseo_vic3da_drv_deinit(pTeseovic3da0);
+  APP_GNSS_DEINIT(pGnss0);
 
   return EXEC_STATUS_OK;
 }

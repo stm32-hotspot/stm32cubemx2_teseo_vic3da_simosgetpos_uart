@@ -9,7 +9,7 @@ THEREOF (AND THE RELATED DOCUMENTATION) FROM STMICROELECTRONICS INTERNATIONAL N.
 BRANCH AND/OR ITS AFFILIATED COMPANIES (STMICROELECTRONICS), THE RECIPIENT, ON BEHALF OF HIMSELF
 OR HERSELF, OR ON BEHALF OF ANY ENTITY BY WHICH SUCH RECIPIENT IS EMPLOYED AND/OR ENGAGED
 AGREES TO BE BOUND BY THIS SOFTWARE LICENSE AGREEMENT.
-Under STMicroelectronicsí intellectual property rights, the redistribution, reproduction and use in source and binary forms of the
+Under STMicroelectronics‚Äô intellectual property rights, the redistribution, reproduction and use in source and binary forms of the
 software or any part thereof, with or without modification, are permitted provided that the following conditions are met:
 1. Redistribution of source code (modified or not) must retain any copyright notice, this list of conditions and the disclaimer set
 forth below as items 10 and 11.
@@ -23,7 +23,7 @@ promote products derived from this software or part thereof without specific wri
 solely and exclusively on or in combination with a microcontroller and/or microprocessor and another device manufactured by or
 for STMicroelectronics.
 5. No use, reproduction or redistribution of this software partially or totally may be done in any manner that would subject
-this software to any Open Source Terms. ìOpen Source Termsî shall mean any open source license which requires as part
+this software to any Open Source Terms. ‚ÄúOpen Source Terms‚Äù shall mean any open source license which requires as part
 of distribution of software that the source code of such software is distributed therewith or otherwise made available, or open
 source license that substantially complies with the Open Source definition specified at www.opensource.org and any other
 comparable open source license such as for example GNU General Public License (GPL), Eclipse Public License (EPL),
@@ -49,3 +49,4 @@ THE POSSIBILITY OF SUCH DAMAGE.
 11. EXCEPT AS EXPRESSLY PERMITTED HEREUNDER, NO LICENSE OR OTHER RIGHTS, WHETHER EXPRESS
 OR IMPLIED, ARE GRANTED UNDER ANY PATENT OR OTHER INTELLECTUAL PROPERTY RIGHTS OF
 STMICROELECTRONICS OR ANY THIRD PARTY.
+

@@ -6,15 +6,15 @@ This example demonstrates how to use the TESEO_VIC3DA part driver with STM32Cube
 
 # Update history
 
-<label for="collapse-v-1-0-0" aria-hidden="true">**1.0.0 / 21-July-2026**</label>
+<label for="collapse-v-1-0-1" aria-hidden="true">**1.0.1 / 30-November-2026**</label>
 <div>
 
 
 ## Main changes
 
-### First release
+### Maintenance release
 
-Initial release of the TESEO_VIC3DA simosgetpos_uart example for STM32CubeMX2.
+Aligned with latest part driver.
 
 ## Known limitations
 
@@ -22,7 +22,7 @@ No limitation raised for this example.
 
 ## Dependencies
 
-Configuration and code generation features require STM32CubeMX2 >= 1.0.0.
+Configuration and code generation features require STM32CubeMX2 >= 1.2.0.
 
 </div>
 

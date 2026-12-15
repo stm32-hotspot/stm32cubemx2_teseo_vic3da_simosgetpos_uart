@@ -26,6 +26,22 @@
 #include "mx_hal_def.h"       /* aliases to the target-specific generated code */
 #include "mx_teseo_vic3da.h"
 #include "mx_basic_stdio_app.h"
+#include "teseo_vic3da_conf.h"
+
+/* Adapt the configured GNSS driver to the application-level interface. */
+typedef teseo_vic3da_object_t app_gnss_object_t;
+typedef teseo_vic3da_msg_t app_gnss_message_t;
+
+#define APP_GNSS_GET_OBJECT()                 TESEO_GNSS_GETOBJECT()
+#define APP_GNSS_INSTANCE_ID                  TESEO_GNSS_INSTANCE_ID
+#define APP_GNSS_INIT(object, instance_id)    teseo_vic3da_drv_init((object), (instance_id))
+#define APP_GNSS_REGISTER_CALLBACKS(object)   teseo_drv_register_callbacks(object)
+#define APP_GNSS_I2C_BACKGROUND_PROCESS()     teseo_vic3da_drv_i2c_background_process()
+#define APP_GNSS_GET_MESSAGE(object)          teseo_vic3da_drv_get_message(object)
+#define APP_GNSS_RELEASE_MESSAGE(object, msg) teseo_vic3da_drv_release_message((object), (msg))
+#define APP_GNSS_RESET(object)                teseo_drv_reset_module(object)
+#define APP_GNSS_DEINIT(object)               teseo_vic3da_drv_deinit(object)
+#define APP_GNSS_I2C_BUS                      TESEO_GNSS_I2C_BUS
 
 #ifdef __cplusplus
 extern "C" {

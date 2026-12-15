@@ -245,7 +245,7 @@ No specific debug tips.
 
 ## __6. See Also__
 
-More information about TESEO_VIC3DA part driver can be found in the [TESEO_VIC3DA Part Driver](https://stm32cubedocs-dev.st.com/stm32cube-docs/part-drivers-teseo/1.1.0/en/index.html)
+More information about TESEO_VIC3DA part driver can be found in the [TESEO_VIC3DA Part Driver](https://dev.st.com/stm32cube-docs/part-drivers-teseo/1.2.0/en/index.html)
 
 More information about the STM32 ecosystem can be found in the [STM32 MCU Developer Zone](https://www.st.com/content/st_com/en/stm32-mcu-developer-zone.html).
 

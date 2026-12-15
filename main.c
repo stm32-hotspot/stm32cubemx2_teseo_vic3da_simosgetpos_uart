@@ -83,7 +83,7 @@ int main(void)
   */
 static void error_handler(void)
 {
-  printf("[ERROR] : ERROR_HANDLER");
+  PRINTF("[ERROR] : ERROR_HANDLER");
 
 } /* end error_handler */
 
@@ -99,7 +99,7 @@ void HardFault_Handler(void)
 {
   /* The example encountered an unrecoverable error */
   ExecStatus = EXEC_STATUS_ERROR;
-  printf("[ERROR] : HARD_FAULT");
+  PRINTF("[ERROR] : HARD_FAULT");
 
   /* Unrecoverable error: infinite loop */
   while (1);
